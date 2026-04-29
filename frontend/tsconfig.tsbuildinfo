@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/historytable.tsx","./src/components/speedgauge.tsx","./src/hooks/usespeedsocket.ts","./src/services/api.ts","./src/types/speed-reading.ts"],"version":"5.9.3"}

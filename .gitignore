@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Ignore env files at root and in all subfolders
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Keep example templates
+!.env.example
+!**/.env.example

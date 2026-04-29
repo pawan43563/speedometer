@@ -1,0 +1,120 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #dbeafe;
+  background: #020617;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+h1,
+h3 {
+  margin: 0;
+}
+
+.status {
+  margin-top: 0.5rem;
+  color: #fca5a5;
+}
+
+.status.ok {
+  color: #86efac;
+}
+
+.grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.gauge-card,
+.controls-card,
+.table-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.gauge {
+  margin: 0.5rem auto 1rem;
+  width: 220px;
+  height: 110px;
+  border-radius: 110px 110px 0 0;
+  border: 10px solid #1d4ed8;
+  border-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.needle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform-origin: bottom center;
+  width: 4px;
+  height: 90px;
+  background: #f87171;
+  transition: transform 0.4s ease;
+}
+
+.gauge-center {
+  position: absolute;
+  bottom: -6px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #93c5fd;
+}
+
+.speed-value {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #334155;
+}
+
+table {
+  margin-top: 0.75rem;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #1e293b;
+}

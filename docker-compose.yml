@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: speedometer-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pawansharma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pawansharma}
+      POSTGRES_DB: ${POSTGRES_DB:-speedometer}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pawansharma} -d ${POSTGRES_DB:-speedometer}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: speedometer-mosquitto
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  backend:
+    build:
+      context: ./backend
+    container_name: speedometer-backend
+    environment:
+      PORT: ${BACKEND_PORT:-4000}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://pawansharma:pawansharma@postgres:5432/speedometer}
+      MQTT_URL: ${MQTT_URL:-mqtt://mosquitto:1883}
+      MQTT_TOPIC: ${MQTT_TOPIC:-robots/speed}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      SIMULATION_INTERVAL_MS: ${SIMULATION_INTERVAL_MS:-1000}
+      SIMULATION_DEVICE_ID: ${SIMULATION_DEVICE_ID:-robot-01}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    ports:
+      - "${BACKEND_PORT:-4000}:${BACKEND_PORT:-4000}"
+
+  simulator:
+    build:
+      context: ./simulator
+    container_name: speedometer-simulator
+    profiles: ["simulator"]
+    environment:
+      MQTT_URL: ${MQTT_URL:-mqtt://mosquitto:1883}
+      MQTT_TOPIC: ${MQTT_TOPIC:-robots/speed}
+      SIMULATION_INTERVAL_MS: ${SIMULATION_INTERVAL_MS:-1000}
+      SIMULATION_DEVICE_ID: ${SIMULATION_DEVICE_ID:-robot-01}
+    depends_on:
+      mosquitto:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: speedometer-frontend
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:4000}
+      VITE_SOCKET_URL: ${VITE_SOCKET_URL:-http://localhost:4000}
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+
+volumes:
+  postgres_data:
